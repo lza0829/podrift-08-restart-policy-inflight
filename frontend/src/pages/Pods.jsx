@@ -13,7 +13,7 @@ export default function Pods() {
       <div className="panel">
         <table>
           <thead>
-            <tr><th>舱</th><th>镜像</th><th>拉取</th><th>运行</th><th>sidecar</th><th>配额</th><th>探针</th></tr>
+            <tr><th>舱</th><th>镜像</th><th>拉取</th><th>运行</th><th>sidecar</th><th>配额</th><th>探针</th><th>旁听</th></tr>
           </thead>
           <tbody>
             {rows.map((r) => (
@@ -25,6 +25,7 @@ export default function Pods() {
                 <td>{r.sidecar || "—"}</td>
                 <td>{r.cpu_quota}c / {r.mem_quota_mb}MB</td>
                 <td><span className={`tag ${r.probe_color === "绿" ? "ok" : "bad"}`}>{r.probe_color} · {r.fail_streak}</span></td>
+                <td>{r["旁听"]?.在途单 ? `${r["旁听"].跟随模式} · 锁 ${r["旁听"].锁定模式戳}` : "—"}</td>
               </tr>
             ))}
           </tbody>

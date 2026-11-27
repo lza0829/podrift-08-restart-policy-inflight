@@ -12,7 +12,7 @@ export default function Rules() {
     <>
       <div className="hero">
         <h1>舱规</h1>
-        <p>全局默认阈值与事件痕。在途启停是否跟随新规，出题时定臂。</p>
+        <p>全局默认阈值与事件痕。在途启停不跟新拨杆——锁定开单当下；翻转、收口、重启处置均留痕于此，可逐条重放核验。</p>
       </div>
       <div className="panel">
         <table>

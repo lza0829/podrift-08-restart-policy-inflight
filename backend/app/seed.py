@@ -11,6 +11,7 @@ def seed_if_empty() -> None:
         conn.close()
         return
     ts = now_iso()
+    conn.execute("BEGIN")  # 单事务播种，避免逐句 fsync
     conn.execute(
         "INSERT INTO images(name, tag, pull_state, layers_done, layers_total, ready_at) VALUES (?,?,?,?,?,?)",
         ("app/core", "1.4.2", "已就绪", 4, 4, ts),
